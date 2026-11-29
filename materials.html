@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materials | TRACKflow</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #0f1623;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar { width: 230px; background: #131c2e; padding: 25px 15px; }
+    .logo { color: #fff; margin-bottom: 30px; padding-left: 10px; }
+    .sidebar nav a {
+      display: block; color: #c9d1e3; text-decoration: none;
+      padding: 12px 14px; margin-bottom: 6px; border-radius: 8px;
+    }
+    .sidebar nav a:hover { background: rgba(255, 255, 255, 0.08); }
+    .sidebar nav a.active { background: #3b6df0; color: #fff; }
+
+    /* ---------- Right side ---------- */
+    .content { flex: 1; display: flex; flex-direction: column; }
+    .topbar {
+      height: 65px; display: flex; align-items: center;
+      justify-content: flex-end; padding: 0 30px; color: #fff; font-weight: 600;
+    }
+    .main {
+      flex: 1; background: #02267f;
+      border-top-left-radius: 20px; padding: 30px;
+    }
+
+    /* ---------- Cards ---------- */
+    .cards { display: flex; gap: 20px; margin-bottom: 25px; }
+    .card {
+      flex: 1; background: rgb(255, 255, 255);
+      padding: 22px; border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    .card h3 { font-size: 15px; color: #555; }
+    .card p { margin-top: 10px; font-size: 28px; font-weight: bold; color: #1c2434; }
+    .card.warn p { color: #d6403f; }
+
+    /* ---------- Boxes ---------- */
+    .box {
+      background: #fff; padding: 24px; border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); margin-bottom: 25px;
+    }
+    .box h3 { margin-bottom: 15px; color: #1c2434; }
+
+    /* ---------- Form ---------- */
+    form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: #666; font-weight: 600; }
+    .field input, .field select {
+      padding: 11px 12px; border: 1px solid #ddd; border-radius: 8px;
+      font-size: 14px; font-family: inherit; outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: #3b6df0; }
+    .btn {
+      grid-column: 1 / -1; justify-self: start;
+      background: #2f6aff; color: #fff; border: 0;
+      padding: 12px 26px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: #2c58cf; }
+
+    /* ---------- Table ---------- */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid #eee; }
+    th { color: #888; font-size: 13px; text-transform: uppercase; }
+    tbody tr:hover { background: #fff6ee; }
+
+    .badge {
+      display: inline-block; padding: 4px 12px;
+      border-radius: 20px; font-size: 12px; font-weight: 600;
+    }
+    .in-stock { background: #dcf5e8; color: #14925e; }
+    .low      { background: #fde3e2; color: #d6403f; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 800px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; }
+      .cards { flex-direction: column; }
+      form { grid-template-columns: 1fr; }
+      .box { overflow-x: auto; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">TRACKflow</h2>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="purchase.html">Purchase</a>
+      <a href="materials.html" class="active">Materials</a>
+      <a href="workers.html">Workers</a>
+      <a href="sales.html">Sales</a>
+      <a href="finance.html">Finance</a>
+    </nav>
+  </aside>
+
+  <!-- Right side -->
+  <div class="content">
+
+    <header class="topbar">
+      <span>Profile</span>
+    </header>
+
+    <main class="main">
+
+      <!-- Summary cards -->
+      <section class="cards">
+        <div class="card">
+          <h3>Total Materials</h3>
+          <p>4</p>
+        </div>
+        <div class="card">
+          <h3>In Stock</h3>
+          <p>2</p>
+        </div>
+        <div class="card warn">
+          <h3>Low Stock</h3>
+          <p>2</p>
+        </div>
+      </section>
+
+      <!-- Add material form -->
+      <section class="box">
+        <h3>Add New Material</h3>
+        <form>
+          <div class="field">
+            <label for="name">Material Name</label>
+            <input type="text" id="name" placeholder="e.g. Cotton Fabric" required>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option>Fabric</option>
+              <option>Accessories</option>
+              <option>Packaging</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="unit">Unit</label>
+            <select id="unit">
+              <option>pcs</option>
+              <option>m</option>
+              <option>kg</option>
+              <option>box</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stock">Current Stock</label>
+            <input type="number" id="stock" min="0" placeholder="0" required>
+          </div>
+          <div class="field">
+            <label for="reorder">Reorder Level</label>
+            <input type="number" id="reorder" min="0" placeholder="0" required>
+          </div>
+          <button type="submit" class="btn">Add Material</button>
+        </form>
+      </section>
+
+      <!-- Stock table -->
+      <section class="box">
+        <h3>Material Stock</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th>Category</th>
+              <th>Stock</th>
+              <th>Unit</th>
+              <th>Reorder Level</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cotton Fabric</td>
+              <td>Fabric</td>
+              <td>250</td>
+              <td>m</td>
+              <td>100</td>
+              <td><span class="badge in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <td>Thread Spools</td>
+              <td>Accessories</td>
+              <td>40</td>
+              <td>pcs</td>
+              <td>50</td>
+              <td><span class="badge low">Low Stock</span></td>
+            </tr>
+            <tr>
+              <td>Buttons</td>
+              <td>Accessories</td>
+              <td>800</td>
+              <td>pcs</td>
+              <td>300</td>
+              <td><span class="badge in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <td>Zippers</td>
+              <td>Accessories</td>
+              <td>25</td>
+              <td>pcs</td>
+              <td>60</td>
+              <td><span class="badge low">Low Stock</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>
+

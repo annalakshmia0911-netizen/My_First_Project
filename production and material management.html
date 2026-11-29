@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Production & Waste</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #F2F7FF;
+    color: #123B70;
+}
+
+/* Left Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #111D33;
+    color: white;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 25px 15px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar .active {
+    background: #3769E8;
+}
+
+/* Main Content */
+.main {
+    margin-left: 220px;
+    padding: 25px;
+}
+
+.hero {
+    background: #DCEBFA;
+    padding: 35px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    flex: 1;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #C5DCF5;
+}
+
+.card h3 {
+    color: #2563A6;
+}
+
+.waste {
+    background: white;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 150px;
+    }
+
+    .main {
+        margin-left: 150px;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT SIDEBAR -->
+<div class="sidebar">
+
+    <h2>TRACKFlow</h2>
+
+    <a href="index.html">Dashboard</a>
+    <a href="purchase.html">Purchase</a>
+    <a href="materials.html">Materials</a>
+    <a href="production.html" class="active">Production & Waste</a>
+    <a href="workers.html">Workers</a>
+    <a href="sales.html">Sales</a>
+    <a href="finance.html">Finance</a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="hero">
+        <h1>Production & Waste Management</h1>
+        <p>Track production and manage industrial waste efficiently.</p>
+    </div>
+
+    <h2>Production Process</h2>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>01. Raw Materials</h3>
+            <p>Collect raw materials.</p>
+        </div>
+
+        <div class="card">
+            <h3>02. Processing</h3>
+            <p>Process materials using machines.</p>
+        </div>
+
+        <div class="card">
+            <h3>03. Manufacturing</h3>
+            <p>Convert materials into products.</p>
+        </div>
+
+        <div class="card">
+            <h3>04. Finished Products</h3>
+            <p>Prepare products for delivery.</p>
+        </div>
+
+    </div>
+
+    <h2>Waste Material Management</h2>
+
+    <div class="container">
+
+        <div class="card">
+            <h3>Waste Collection</h3>
+            <p>Collect production waste.</p>
+        </div>
+
+        <div class="card">
+            <h3>Waste Segregation</h3>
+            <p>Separate recyclable materials.</p>
+        </div>
+
+        <div class="card">
+            <h3>Recycling</h3>
+            <p>Reuse waste materials.</p>
+        </div>
+
+    </div>
+
+    <div class="waste">
+        <h2>Build a Sustainable Future</h2>
+        <p>Reduce waste, save resources and support eco-friendly manufacturing.</p>
+    </div>
+
+    <footer>
+        <h3>TRACK & FLOW</h3>
+        <p>Tracking Materials. Transforming Production.</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
